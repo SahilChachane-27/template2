@@ -76,15 +76,6 @@ export function Tickets() {
                                     ))}
                                 </ul>
                             </CardContent>
-                            <CardFooter>
-                                <Button 
-                                    className="w-full" 
-                                    onClick={() => handleGetTicket(ticket.type)}
-                                    variant={ticket.featured ? 'default' : 'outline'}
-                                >
-                                    Register Now
-                                </Button>
-                            </CardFooter>
                         </Card>
                     ))}
                 </div>
