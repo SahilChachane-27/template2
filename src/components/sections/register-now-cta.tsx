@@ -19,7 +19,7 @@ export function RegisterNowCta() {
             </div>
           <div className="bg-card p-8 md:p-12 rounded-lg shadow-lg">
             <h2 className="font-headline text-3xl font-bold">
-              Join Us & Register Now
+              Join Us
             </h2>
             <p className="mt-2 text-muted-foreground max-w-2xl">
               We ask all the attendees and practitioners to this fascinating area of study and work to join us on our journey to a new world where the theory and practice join.
