@@ -24,16 +24,6 @@ export function RegisterNowCta() {
             <p className="mt-2 text-muted-foreground max-w-2xl">
               We ask all the attendees and practitioners to this fascinating area of study and work to join us on our journey to a new world where the theory and practice join.
             </p>
-            <Button 
-              asChild 
-              size="lg" 
-              className='mt-6'
-            >
-              <Link href="/registration">
-                Registration
-                <ArrowRight className="ml-2 h-5 w-5" />
-              </Link>
-            </Button>
           </div>
         </div>
       </div>
