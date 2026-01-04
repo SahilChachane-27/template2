@@ -11,7 +11,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative h-screen min-h-[700px] w-full text-white"
+      className="relative h-screen min-h-[700px] w-full text-foreground"
     >
       {/* Banner Image */}
       <div className="absolute inset-0">
@@ -25,7 +25,7 @@ export function Hero() {
       </div>
 
       {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-black/60" />
+      <div className="absolute inset-0 bg-background/80" />
 
       {/* Content */}
       <div className="relative z-10 flex h-full flex-col items-center justify-center text-center p-4">
@@ -34,11 +34,11 @@ export function Hero() {
             {heroData.title}
           </h1>
 
-          <p className="text-base text-slate-200 sm:text-lg md:text-xl">
+          <p className="text-base text-muted-foreground sm:text-lg md:text-xl max-w-2xl mx-auto">
             {heroData.subtitle}
           </p>
 
-          <div className="flex flex-col items-center justify-center gap-2 text-sm sm:text-base md:gap-4 sm:flex-row">
+          <div className="flex flex-col items-center justify-center gap-2 text-sm sm:text-base md:gap-4 sm:flex-row text-muted-foreground">
             <div className="flex items-center gap-2">
               <CalendarDays className="h-4 w-4 text-primary" />
               <span>{heroData.date}</span>
@@ -63,7 +63,7 @@ export function Hero() {
               asChild
               size="lg"
               variant="outline"
-              className="border-white bg-transparent text-white hover:bg-white hover:text-black"
+              className="border-border bg-transparent text-foreground hover:bg-primary hover:text-primary-foreground hover:border-primary"
             >
               <Link href="/call-for-papers">Submit Paper</Link>
             </Button>

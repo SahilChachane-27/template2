@@ -27,7 +27,7 @@ export default function Home() {
       </main>
       <Footer />
       <Link href="#home" className="fixed bottom-4 right-4 z-50">
-        <Button size="icon" className="rounded-full shadow-lg bg-accent hover:bg-accent/90 text-accent-foreground">
+        <Button size="icon" className="rounded-full shadow-lg bg-primary hover:bg-primary/90 text-primary-foreground">
           <ArrowUp className="h-6 w-6" />
           <span className="sr-only">Back to Top</span>
         </Button>

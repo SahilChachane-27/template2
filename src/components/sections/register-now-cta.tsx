@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 
 export function RegisterNowCta() {
   return (
-    <section className="bg-primary text-primary-foreground py-12">
+    <section className="bg-primary text-primary-foreground py-16">
       <div className="container mx-auto px-4 md:px-6">
         <div className="flex flex-col md:flex-row items-center justify-center gap-8 text-center md:text-left">
           <div className="md:mr-8">
@@ -19,8 +19,8 @@ export function RegisterNowCta() {
             <Button 
               asChild 
               size="lg" 
-              variant="outline" 
-              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90 border-2 border-primary-foreground hover:border-primary-foreground/90"
+              variant="outline"
+              className="bg-primary-foreground text-primary hover:bg-primary-foreground/90"
             >
               <Link href="/registration">
                 Register Now

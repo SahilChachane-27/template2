@@ -5,7 +5,7 @@ export function AboutCollege() {
     const collegeImage = PlaceHolderImages.find(img => img.id === 'college-building');
 
   return (
-    <section id="about-college" className="py-20 md:py-28 bg-muted/30">
+    <section id="about-college" className="py-20 md:py-28 bg-muted">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
