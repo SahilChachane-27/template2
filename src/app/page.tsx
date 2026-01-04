@@ -10,6 +10,9 @@ import { Objectives } from "@/components/sections/objectives";
 import { AboutCollege } from "@/components/sections/about-college";
 import { Organizers } from "@/components/sections/organizers";
 import { RegisterNowCta } from "@/components/sections/register-now-cta";
+import { Card } from "@/components/ui/card";
+import { contactInfo } from "@/lib/data";
+import { Icon } from "@/components/ui/icon";
 
 export default function Home() {
   return (
@@ -17,13 +20,32 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
         <Hero />
-        <div className="relative bg-background z-10">
-          <Preamble />
-          <RegisterNowCta />
-          <AboutCollege />
-          <Objectives />
-          <Organizers />
-        </div>
+        <section className="py-20 md:py-28 container mx-auto px-4 md:px-6">
+          <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
+            <div className="lg:col-span-4">
+              <Card className="border shadow-lg">
+                <div className="bg-primary text-primary-foreground p-4 rounded-t-lg">
+                  <h3 className="font-headline text-xl font-bold text-center">Conference Details</h3>
+                </div>
+                <div className="p-6 space-y-4">
+                  {contactInfo.map((info, index) => (
+                    <div key={index} className="flex gap-4 items-start">
+                      <div className="font-semibold text-foreground min-w-[80px]">{info.title}</div>
+                      <div className="text-muted-foreground text-sm">{info.value}</div>
+                    </div>
+                  ))}
+                </div>
+              </Card>
+            </div>
+            <div className="lg:col-span-8">
+              <Preamble />
+            </div>
+          </div>
+        </section>
+        <AboutCollege />
+        <RegisterNowCta />
+        <Objectives />
+        <Organizers />
       </main>
       <Footer />
       <Link href="#home" className="fixed bottom-4 right-4 z-50">

@@ -6,67 +6,57 @@ import { CalendarDays, MapPin } from "lucide-react";
 import { heroData } from "@/lib/data";
 import { Countdown } from "./countdown";
 import { Button } from "../ui/button";
+import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function Hero() {
+  const heroImage = PlaceHolderImages.find(img => img.id === 'hero-2');
+
   return (
     <section
       id="home"
-      className="relative h-screen min-h-[700px] w-full text-foreground"
+      className="relative w-full text-foreground pt-20"
     >
-      {/* Banner Image */}
-      <div className="absolute inset-0">
-        <Image
-          src="/Sustainable Development.png"
-          alt="Hero Banner"
-          fill
-          priority
-          className="object-cover"
-        />
-      </div>
+      <div className="container mx-auto px-4 md:px-6">
+        <div className="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center min-h-[calc(100vh-80px)] py-12 md:py-20">
+          
+          {/* Left Content */}
+          <div className="lg:col-span-5 space-y-6 text-center lg:text-left">
+              <p className="flex items-center justify-center lg:justify-start gap-4 text-sm text-muted-foreground font-medium">
+                <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4" />{heroData.date}</span>
+                <span className="flex items-center gap-2"><MapPin className="h-4 w-4" />{heroData.location}</span>
+              </p>
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 bg-background/60" />
+              <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-foreground">
+                {heroData.title}
+              </h1>
 
-      {/* Content */}
-      <div className="relative z-10 flex h-full flex-col items-center justify-center text-center p-4">
-        <div className="max-w-4xl space-y-4 md:space-y-6">
-          <h1 className="text-4xl font-bold sm:text-5xl md:text-6xl lg:text-7xl text-white drop-shadow-lg">
-            {heroData.title}
-          </h1>
+              <p className="text-lg text-muted-foreground">
+                {heroData.subtitle}
+              </p>
 
-          <p className="text-base text-white/90 sm:text-lg md:text-xl max-w-2xl mx-auto drop-shadow-md">
-            {heroData.subtitle}
-          </p>
-
-          <div className="flex flex-col items-center justify-center gap-2 text-sm sm:text-base md:gap-4 sm:flex-row text-white/90">
-            <div className="flex items-center gap-2">
-              <CalendarDays className="h-4 w-4 text-accent" />
-              <span>{heroData.date}</span>
-            </div>
-
-            <div className="flex items-center gap-2">
-              <MapPin className="h-4 w-4 text-accent" />
-              <span>{heroData.location}</span>
-            </div>
+              <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
+                <Button asChild size="lg">
+                  <Link href="/registration">Get Ticket</Link>
+                </Button>
+              </div>
           </div>
 
-          <div className="py-4 md:py-6">
-            <Countdown targetDate={heroData.countdownTarget} />
-          </div>
-
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
-            <Button asChild size="lg">
-              <Link href="/registration">Register Now</Link>
-            </Button>
-
-            <Button
-              asChild
-              size="lg"
-              variant="outline"
-              className="border-white bg-transparent text-white hover:bg-white hover:text-primary"
-            >
-              <Link href="/call-for-papers">Submit Paper</Link>
-            </Button>
+          {/* Right Content - Image and Countdown */}
+          <div className="lg:col-span-7 relative">
+            {heroImage && (
+              <Image
+                src={heroImage.imageUrl}
+                alt={heroImage.description}
+                width={800}
+                height={600}
+                priority
+                className="rounded-lg shadow-2xl object-cover w-full h-auto"
+                data-ai-hint={heroImage.imageHint}
+              />
+            )}
+            <div className="absolute -top-4 -left-4 md:-top-8 md:-left-8 z-10">
+              <Countdown targetDate={heroData.countdownTarget} />
+            </div>
           </div>
         </div>
       </div>

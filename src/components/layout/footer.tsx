@@ -78,28 +78,16 @@ export function Footer() {
 
             <div className="space-y-3 mt-2 w-full flex flex-col items-start">
               {contactInfo.map((info) => (
-                <Card
-                  key={info.title}
-                  className="w-full max-w-sm md:max-w-none bg-card text-card-foreground border-l-4 border-primary shadow-sm hover:shadow-md transition-shadow duration-300"
-                >
-                  <CardHeader className="flex flex-row items-start gap-3 p-3 md:p-4">
-                    <div className="flex items-center justify-center h-8 w-8 rounded-md bg-primary/20 shrink-0 mt-1">
-                      <Icon
+                <div key={info.title} className="flex gap-4 items-start">
+                    <Icon
                         name={info.icon as IconName}
-                        className="h-4 w-4 text-primary"
-                      />
+                        className="h-5 w-5 text-primary mt-1"
+                    />
+                    <div>
+                        <h3 className="font-semibold text-foreground">{info.title}</h3>
+                        <p className="text-muted-foreground text-sm">{info.value}</p>
                     </div>
-
-                    <div className="flex-1">
-                      <CardTitle className="font-headline text-sm md:text-base text-foreground">
-                        {info.title}
-                      </CardTitle>
-                      <p className="text-muted-foreground text-[11px] md:text-sm whitespace-pre-line leading-relaxed">
-                        {info.value}
-                      </p>
-                    </div>
-                  </CardHeader>
-                </Card>
+                </div>
               ))}
             </div>
           </div>
@@ -108,11 +96,21 @@ export function Footer() {
           {/* Column 3: Social Links */}
           {/* ===================== */}
           <div className="col-span-12 md:col-span-4 flex flex-col items-start md:items-center text-left md:text-center">
-            <h2 className="font-headline text-xl md:text-2xl font-bold mb-3">
-              Follow <span className="text-primary">Us</span>
-            </h2>
+             <Link href="/" className="flex items-center gap-2 mb-4">
+                <Image
+                  src="/reframed_logo-preview.png"
+                  alt="SustainTechCon Logo"
+                  width={200}
+                  height={60}
+                  className="h-12 w-auto object-contain"
+                  priority
+                />
+              </Link>
+              <p className="text-sm text-muted-foreground max-w-xs md:mx-auto">
+                Join us for the 1st International Conference on Sustainable Technologies and Intelligent Systems.
+              </p>
 
-            <div className="flex gap-3 mt-2">
+            <div className="flex gap-3 mt-4">
               {socialLinks.map((link) => (
                 <Link
                   key={link.name}
@@ -126,16 +124,6 @@ export function Footer() {
                   <span className="sr-only">{link.name}</span>
                 </Link>
               ))}
-            </div>
-
-            <div className="mt-5">
-              <Image
-                src="/RC Updated.jpeg"
-                alt="Researcher Connect Logo"
-                width={180}
-                height={180}
-                className="object-contain bg-white rounded-md p-1"
-              />
             </div>
           </div>
         </div>

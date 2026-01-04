@@ -60,7 +60,7 @@ export function Header() {
   return (
     <header className={cn(
         "fixed top-0 z-50 w-full transition-all duration-300",
-        isScrolled ? "bg-background/80 backdrop-blur-lg border-b border-border" : "bg-transparent"
+        isScrolled ? "bg-background/95 border-b border-border" : "bg-transparent"
     )}>
       <div className="container mx-auto flex h-20 items-center justify-between px-4 md:px-6">
         {/* Logo */}
@@ -107,7 +107,7 @@ export function Header() {
         {/* ================= RIGHT SIDE ================= */}
         <div className="hidden md:flex items-center gap-4">
           <Button asChild>
-            <Link href="/registration">Register</Link>
+            <Link href="/registration">Get Ticket</Link>
           </Button>
         </div>
 
@@ -161,6 +161,9 @@ export function Header() {
                       )
                     )}
                   </nav>
+                   <Button asChild>
+                      <Link href="/registration" onClick={() => setMobileMenuOpen(false)}>Get Ticket</Link>
+                   </Button>
 
                   {/* Mobile Social Icons */}
                   <div className="flex gap-4 pt-4 border-t border-border">
