@@ -271,6 +271,38 @@ export const schedules = [
     },
 ];
 
+export const fullSchedule = [
+    {
+      value: "day-1",
+      label: "Day 1",
+      date: "6th March 2026",
+      events: [
+        { time: "09:00 - 10:00", title: "Registration & Welcome Coffee", type: "venue", details: "Main Auditorium Foyer" },
+        { time: "10:00 - 10:30", title: "Inaugural Ceremony", speaker: "Dr. Alam N. Shaikh", role: "Principal, VPPCOE & VA" },
+        { time: "10:30 - 11:30", title: "Keynote 1: AI for Sustainable Futures", speaker: "To be Announced", role: "Lead AI Researcher" },
+        { time: "11:30 - 11:45", title: "Coffee Break", type: "break" },
+        { time: "11:45 - 13:00", title: "Technical Session 1: Sustainable Engineering", type: "session" },
+        { time: "13:00 - 14:00", title: "Lunch Break", type: "break" },
+        { time: "14:00 - 15:30", title: "Workshop: IoT in Smart Cities", speaker: "Industry Expert", role: "Smart City Solutions" },
+        { time: "15:30 - 17:00", title: "Technical Session 2: Intelligent Systems", type: "session" },
+      ],
+    },
+    {
+      value: "day-2",
+      label: "Day 2",
+      date: "7th March 2026",
+      events: [
+        { time: "09:30 - 10:30", title: "Keynote 2: The Future of Renewable Energy", speaker: "To be Announced", role: "Energy Sector CEO" },
+        { time: "10:30 - 12:00", title: "Technical Session 3: Renewable Energy Systems", type: "session" },
+        { time: "12:00 - 13:00", title: "Panel Discussion: Bridging Academia and Industry", type: "panel" },
+        { time: "13:00 - 14:00", title: "Lunch Break", type: "break" },
+        { time: "14:00 - 15:30", title: "Technical Session 4: Sustainable Manufacturing", type: "session" },
+        { time: "15:30 - 16:00", title: "Poster Presentations & Demos", type: "venue", details: "Exhibition Hall" },
+        { time: "16:00 - 17:00", title: "Valedictory and Award Ceremony", type: "ceremony" },
+      ],
+    },
+];
+
 export const tickets = [
   { 
       type: 'Student UG/PG (India)', 
