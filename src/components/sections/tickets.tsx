@@ -30,7 +30,7 @@ export function Tickets() {
     const bgImage = PlaceHolderImages.find(img => img.id === 'tickets-background');
     
     return (
-        <section id="tickets" className="relative text-white py-20 md:py-28">
+        <section id="tickets" className="relative text-primary-foreground py-20 md:py-28">
             {bgImage && (
                 <Image
                     src={bgImage.imageUrl}
@@ -44,7 +44,7 @@ export function Tickets() {
             <div className="container relative mx-auto px-4 md:px-6">
                 <div className="text-center mb-12">
                     <h2 className="font-headline text-4xl md:text-5xl font-bold">
-                        <span className="text-accent">Registration</span> Details
+                        Registration Details
                     </h2>
                     <p className="text-lg text-primary-foreground/80 mt-2 max-w-4xl mx-auto">
                         At least one author must register for each accepted paper to ensure inclusion in the conference proceedings. Registration fee is non-refundable. For detailed guidelines, please <Link href="/registration-guidelines" className='underline hover:text-accent'>click here</Link>.
@@ -55,8 +55,8 @@ export function Tickets() {
                         <TableHeader>
                             <TableRow className="border-b border-white/20">
                                 <TableHead rowSpan={2} className="text-white font-bold text-base md:text-lg align-middle">Registration Type</TableHead>
-                                <TableHead colSpan={2} className="text-accent font-bold text-base md:text-lg text-center">Early Bird</TableHead>
-                                <TableHead colSpan={2} className="text-accent font-bold text-base md:text-lg text-center">Late Bird</TableHead>
+                                <TableHead colSpan={2} className="font-bold text-base md:text-lg text-center">Early Bird</TableHead>
+                                <TableHead colSpan={2} className="font-bold text-base md:text-lg text-center">Late Bird</TableHead>
                             </TableRow>
                              <TableRow className="border-b border-white/20">
                                 <TableHead className="text-white font-semibold text-sm text-center">USD</TableHead>

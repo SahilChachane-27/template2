@@ -95,7 +95,7 @@ export function Header() {
             ) : (
               <Link
                 key={link.href}
-                href={link.href}
+                href={link.href || '#'}
                 className="text-sm font-medium text-foreground hover:text-primary transition-colors"
               >
                 {link.label}
@@ -152,7 +152,7 @@ export function Header() {
                       ) : (
                         <Link
                           key={link.href}
-                          href={link.href}
+                          href={link.href || '#'}
                           onClick={() => setMobileMenuOpen(false)}
                           className="text-lg font-medium text-foreground hover:text-primary"
                         >
