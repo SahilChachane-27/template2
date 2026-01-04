@@ -18,11 +18,11 @@ export default function AboutConferencePage() {
                 {conferenceImage && (
                 <div className="mb-8">
                     <Image
-                        src="/reframed_logo-preview.png"
+                        src={conferenceImage.imageUrl}
                         alt="About the conference"
                         width={600}
                         height={400}
-                        className="rounded-lg  object-contain w-full mx-auto"
+                        className="rounded-lg  object-cover w-full mx-auto"
                         data-ai-hint={conferenceImage.imageHint}
                     />
                 </div>
