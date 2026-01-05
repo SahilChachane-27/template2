@@ -29,7 +29,7 @@ export function Tickets() {
     };
     
     return (
-        <section id="tickets" className="py-20 md:py-28 bg-muted/30">
+        <section id="tickets" className="py-20 md:py-28 bg-background">
             <div className="container mx-auto px-4 md:px-6">
                 <div className="text-center mb-16 max-w-4xl mx-auto">
                     <h2 className="font-headline text-4xl md:text-5xl font-bold">
@@ -45,7 +45,7 @@ export function Tickets() {
                         <Card 
                             key={ticket.type} 
                             className={cn(
-                                "flex flex-col h-full shadow-md hover:shadow-xl transition-shadow duration-300",
+                                "flex flex-col h-full shadow-md hover:shadow-xl transition-shadow duration-300 border",
                                 ticket.featured && "border-primary border-2 shadow-primary/20"
                             )}
                         >

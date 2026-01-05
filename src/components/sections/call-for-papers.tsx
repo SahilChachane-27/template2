@@ -8,7 +8,7 @@ import { Button } from "../ui/button";
 
 export function CallForPapers() {
   return (
-    <section id="papers" className="py-20 md:py-28 bg-muted/30">
+    <section id="papers" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="text-center mb-16">
           <h2 className="font-headline text-4xl md:text-5xl font-bold">
@@ -21,7 +21,7 @@ export function CallForPapers() {
 
         <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start">
           {/* Conference Themes */}
-          <Card className="lg:col-span-2 shadow-lg flex flex-col">
+          <Card className="lg:col-span-2 shadow-lg flex flex-col border">
             <CardHeader>
               <div className="flex items-center gap-4">
                 <div className="bg-primary/10 p-3 rounded-lg">
@@ -61,7 +61,7 @@ export function CallForPapers() {
 
           {/* Submission and Publication Details */}
           <div className="lg:col-span-1 space-y-8">
-            <Card className="shadow-lg">
+            <Card className="shadow-lg border">
               <CardHeader>
                 <div className="flex items-center gap-4">
                   <div className="bg-primary/10 p-3 rounded-lg">
