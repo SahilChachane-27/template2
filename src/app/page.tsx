@@ -11,8 +11,9 @@ import { AboutCollege } from "@/components/sections/about-college";
 import { Organizers } from "@/components/sections/organizers";
 import { RegisterNowCta } from "@/components/sections/register-now-cta";
 import { Card } from "@/components/ui/card";
-import { contactInfo } from "@/lib/data";
+import { contactInfo, heroData } from "@/lib/data";
 import { Icon } from "@/components/ui/icon";
+import { Countdown } from "@/components/sections/countdown";
 
 export default function Home() {
   return (
@@ -20,6 +21,13 @@ export default function Home() {
       <Header />
       <main className="flex-grow">
         <Hero />
+
+        <section className="py-12 bg-muted/30">
+          <div className="container mx-auto px-4 md:px-6">
+            <Countdown targetDate={heroData.countdownTarget} />
+          </div>
+        </section>
+
         <section className="py-20 md:py-28 container mx-auto px-4 md:px-6">
           <div className="grid lg:grid-cols-12 gap-8 lg:gap-16 items-start">
             <div className="lg:col-span-4">

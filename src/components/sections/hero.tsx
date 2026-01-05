@@ -4,7 +4,6 @@ import Link from "next/link";
 import { CalendarDays, MapPin } from "lucide-react";
 
 import { heroData } from "@/lib/data";
-import { Countdown } from "./countdown";
 import { Button } from "../ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
@@ -54,9 +53,6 @@ export function Hero() {
                 data-ai-hint={heroImage.imageHint}
               />
             )}
-            <div className="absolute -top-4 -left-4 md:-top-8 md:-left-8 z-10">
-              <Countdown targetDate={heroData.countdownTarget} />
-            </div>
           </div>
         </div>
       </div>
