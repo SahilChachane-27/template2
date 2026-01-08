@@ -1,11 +1,10 @@
+
 import Image from "next/image";
-import { PlaceHolderImages } from "@/lib/placeholder-images";
 
 export function AboutCollege() {
-    const collegeImage = PlaceHolderImages.find(img => img.id === 'college-building');
 
   return (
-    <section id="about-college" className="py-20 md:py-28 bg-muted">
+    <section id="about-college" className="py-20 md:py-28 bg-background">
       <div className="container mx-auto px-4 md:px-6">
         <div className="grid md:grid-cols-2 gap-12 items-center">
           <div className="space-y-6">
@@ -33,16 +32,14 @@ export function AboutCollege() {
             </div>
           </div>
           <div>
-            {collegeImage && (
-                <Image
-                    src="/college.JPG"
-                    alt="Vasantdada Patil Pratishthan’s College of Engineering & Visual Arts"
-                    width={600}
-                    height={800}
-                    className="rounded-lg shadow-2xl object-contain w-full"
-                    data-ai-hint={collegeImage.imageHint}
-                />
-            )}
+            <Image
+                src="/college.JPG"
+                alt="Vasantdada Patil Pratishthan’s College of Engineering & Visual Arts"
+                width={600}
+                height={400}
+                className="rounded-lg shadow-lg object-cover w-full h-auto border"
+                data-ai-hint="college building"
+            />
           </div>
         </div>
       </div>
