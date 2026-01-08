@@ -21,9 +21,9 @@ export function Speakers() {
           {speakers.map((speaker, index) => (
             <Card 
               key={index} 
-              className="group text-center bg-card shadow-sm hover:shadow-xl transition-all duration-300 border overflow-hidden"
+              className="group text-center bg-card shadow-sm hover:shadow-xl transition-all duration-300 border overflow-hidden pt-8"
             >
-              <div className="relative w-full aspect-[4/5] bg-muted">
+              <div className="relative w-40 h-40 mx-auto rounded-full overflow-hidden border-4 border-primary/20">
                 <Image
                   src={speaker.image.imageUrl}
                   alt={`Portrait of ${speaker.name}`}
@@ -37,7 +37,7 @@ export function Speakers() {
                       <p className="text-sm text-white opacity-90">{speaker.bio}</p>
                   </div>
               </div>
-              <CardContent className="p-4 space-y-1">
+              <CardContent className="p-6 space-y-1">
                 <h3 className="text-lg font-bold font-headline text-foreground">{speaker.name}</h3>
                 <p className="text-sm text-primary font-medium">{speaker.title}</p>
               </CardContent>
