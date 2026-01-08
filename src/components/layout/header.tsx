@@ -173,7 +173,7 @@ export function Header() {
                         href={link.href}
                         className="text-muted-foreground hover:text-foreground"
                       >
-                        <Icon name={link.icon} className="h-5 w-5" />
+                        <Icon name={link.icon as IconName} className="h-5 w-5" />
                       </Link>
                     ))}
                   </div>
