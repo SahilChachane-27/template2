@@ -1,5 +1,6 @@
+
 import { objectives } from "@/lib/data";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent } from "@/components/ui/card";
 import * as Icons from "lucide-react";
 
 const Icon = ({ name, ...props }: { name: keyof typeof Icons } & React.ComponentProps<typeof Icons.Icon>) => {
@@ -22,19 +23,17 @@ export function Objectives() {
             Our primary goals for fostering innovation and collaboration.
           </p>
         </div>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 max-w-7xl mx-auto">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
             {objectives.map((objective, index) => (
-                <Card key={index} className="text-center shadow-sm hover:shadow-lg transition-shadow duration-300 flex flex-col bg-card hover:bg-muted/50 border border-border/80">
-                    <CardHeader className="items-center pb-4">
-                        <div className="bg-primary/10 p-4 rounded-full mb-4">
+                <Card key={index} className="bg-card border-none shadow-none">
+                    <CardContent className="flex items-start gap-6 p-0">
+                        <div className="bg-primary/10 p-4 rounded-full">
                             <Icon name={objective.icon} className="h-8 w-8 text-primary" />
                         </div>
-                        <CardTitle className="font-headline text-xl leading-tight">
-                            {objective.title}
-                        </CardTitle>
-                    </CardHeader>
-                    <CardContent className="flex-grow">
-                        <p className="text-muted-foreground text-sm">{objective.description}</p>
+                        <div>
+                            <h3 className="font-headline text-xl font-bold mb-2">{objective.title}</h3>
+                            <p className="text-muted-foreground">{objective.description}</p>
+                        </div>
                     </CardContent>
                 </Card>
             ))}
