@@ -48,6 +48,12 @@ const Logo = () => (
 export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
+  const [isClient, setIsClient] = useState(false)
+
+  useEffect(() => {
+    setIsClient(true)
+  }, [])
+
 
   useEffect(() => {
     const handleScroll = () => {
@@ -113,7 +119,7 @@ export function Header() {
 
         {/* ================= MOBILE MENU ================= */}
         <div className="md:hidden">
-            <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
+            {isClient && <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
                 <Button variant="ghost" size="icon" aria-label="Open Menu">
                   <Menu className="h-6 w-6 text-foreground" />
@@ -179,7 +185,7 @@ export function Header() {
                   </div>
                 </div>
               </SheetContent>
-            </Sheet>
+            </Sheet>}
         </div>
       </div>
     </header>
