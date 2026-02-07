@@ -1,0 +1,39 @@
+{
+    "entities": {
+        "conferenceConfig": {
+            "title": "Conference Configuration",
+            "description": "Holds dynamic configuration for the conference.",
+            "type": "object",
+            "properties": {
+                "intro": {
+                    "type": "string",
+                    "description": "The introduction text for the conference."
+                },
+                "conferenceDate": {
+                    "type": "string",
+                    "description": "The dates of the conference, e.g., '6–7 March 2026'."
+                },
+                "registrationDeadline": {
+                    "type": "string",
+                    "description": "The registration deadline, e.g., '20 Feb 2026'."
+                },
+                "registrationFees": {
+                    "type": "string",
+                    "description": "Information about registration fees."
+                }
+            },
+            "required": ["intro", "conferenceDate", "registrationDeadline", "registrationFees"]
+        }
+    },
+    "auth": {
+        "providers": []
+    },
+    "firestore": {
+        "/config/{id}": {
+            "schema": {
+                "$ref": "#/backend/entities/conferenceConfig"
+            },
+            "description": "A singleton collection to hold conference configuration. The only document should have the ID 'main'."
+        }
+    }
+}
