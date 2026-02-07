@@ -21,6 +21,7 @@ export const navLinks = [
   { href: "/publication-details", label: "Publication" },
   { href: "/registration", label: "Registration" },
   { href: "/venue", label: "Venue" },
+  { href: "/admin", label: "Admin Guide" },
 ];
 
 
@@ -441,3 +442,4 @@ export const publishingPartners = [
     
 
     
+
