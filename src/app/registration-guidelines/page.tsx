@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { useCollection, useFirestore } from '@/firebase';
@@ -9,7 +10,9 @@ import { Check } from "lucide-react";
 
 export default function RegistrationGuidelinesPage() {
   const firestore = useFirestore();
-  const ticketsQuery = firestore ? query(collection(firestore, 'tickets'), orderBy('order')) : null;
+  const ticketsQuery = useMemo(() => (
+    firestore ? query(collection(firestore, 'tickets'), orderBy('order')) : null
+  ), [firestore]);
   const { data: tickets, loading } = useCollection(ticketsQuery);
   
   const entitlements = [

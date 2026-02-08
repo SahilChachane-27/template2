@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect } from 'react';
+import { useEffect, useMemo } from 'react';
 import { useRouter } from 'next/navigation';
 import { useUser, useFirestore, useDoc, useAuth, useCollection } from '@/firebase';
 import { doc, setDoc, updateDoc, collection, query, orderBy, writeBatch, getDocs } from 'firebase/firestore';
@@ -168,7 +168,9 @@ function ConferenceConfigForm({ initialData }: { initialData: ConferenceConfigFo
 function TicketManager() {
     const firestore = useFirestore();
     const { toast } = useToast();
-    const ticketsQuery = firestore ? query(collection(firestore, 'tickets'), orderBy('order')) : null;
+    const ticketsQuery = useMemo(() => (
+        firestore ? query(collection(firestore, 'tickets'), orderBy('order')) : null
+    ), [firestore]);
     const { data: ticketsData, loading: ticketsLoading } = useCollection(ticketsQuery);
     
     const form = useForm<TicketsFormValues>({
