@@ -1,10 +1,25 @@
+'use client';
 
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { tickets } from "@/lib/data";
+import { useCollection, useFirestore } from '@/firebase';
+import { collection, query, orderBy } from 'firebase/firestore';
+import { Skeleton } from '@/components/ui/skeleton';
 import { Check } from "lucide-react";
 
 export default function RegistrationGuidelinesPage() {
+  const firestore = useFirestore();
+  const ticketsQuery = firestore ? query(collection(firestore, 'tickets'), orderBy('order')) : null;
+  const { data: tickets, loading } = useCollection(ticketsQuery);
+  
+  const entitlements = [
+    'Access to all conference sessions',
+    'Conference kit and materials',
+    'Certificate of presentation / participation',
+    'Lunch and refreshments',
+    'Publication processing (as applicable)',
+  ];
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
@@ -20,19 +35,27 @@ export default function RegistrationGuidelinesPage() {
                 <div>
                     <h2 className="text-2xl font-headline font-bold text-foreground mb-4">Fee Structure</h2>
                     <p>The registration fees for different categories are as follows:</p>
-                    <ul className="list-disc pl-5 space-y-2 mt-4">
-                        {tickets.map(ticket => (
-                            <li key={ticket.type}>
-                                <span className="font-semibold">{ticket.type}:</span> {`${ticket.earlyBird.inr} (Early) / ${ticket.lateBird.inr} (Late)`}
-                            </li>
-                        ))}
-                    </ul>
+                    {loading ? (
+                       <div className="mt-4 space-y-4">
+                         <Skeleton className="h-6 w-3/4" />
+                         <Skeleton className="h-6 w-full" />
+                         <Skeleton className="h-6 w-2/3" />
+                       </div>
+                    ) : (
+                        <ul className="list-disc pl-5 space-y-2 mt-4">
+                            {tickets?.map(ticket => (
+                                <li key={ticket.id}>
+                                    <span className="font-semibold">{ticket.type}:</span> {`${ticket.earlyBirdINR} (Early) / ${ticket.lateBirdINR} (Late)`}
+                                </li>
+                            ))}
+                        </ul>
+                    )}
                 </div>
 
                 <div>
                     <h2 className="text-2xl font-headline font-bold text-foreground mb-4">Entitlements for Registered Authors/Attendees</h2>
                      <ul className="space-y-3">
-                        {tickets[0].features.map((feature, i) => (
+                        {entitlements.map((feature, i) => (
                             <li key={i} className="flex items-start gap-3">
                                 <Check className="h-5 w-5 text-green-500 mt-1 shrink-0" />
                                 <span>{feature}</span>
