@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import {
   onSnapshot,
   Query,
@@ -34,23 +34,20 @@ export function useCollection<T>(
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<Error | null>(null)
 
-  const queryRef = useRef(queryOrPath)
-  queryRef.current = queryOrPath
-
   useEffect(() => {
     setLoading(true)
     setData(null)
     setError(null)
 
-    if (!firestore || !queryRef.current) {
+    if (!firestore || !queryOrPath) {
       setLoading(false)
       return
     }
 
     const q =
-      typeof queryRef.current === "string"
-        ? query(collection(firestore, queryRef.current))
-        : queryRef.current
+      typeof queryOrPath === "string"
+        ? query(collection(firestore, queryOrPath))
+        : queryOrPath
 
     const unsubscribe = onSnapshot(
       q,
@@ -64,7 +61,7 @@ export function useCollection<T>(
       },
       (err) => {
         const permissionError = new FirestorePermissionError({
-          path: q.path,
+          path: (q as any).path || "unknown collection",
           operation: "list",
         })
         errorEmitter.emit("permission-error", permissionError)
@@ -74,7 +71,7 @@ export function useCollection<T>(
     )
 
     return () => unsubscribe()
-  }, [firestore, queryRef.current])
+  }, [firestore, queryOrPath])
 
   return { data, loading, error }
 }

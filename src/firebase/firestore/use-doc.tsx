@@ -1,6 +1,6 @@
 "use client"
 
-import { useState, useEffect, useRef } from "react"
+import { useState, useEffect } from "react"
 import { onSnapshot, DocumentReference, DocumentData } from "firebase/firestore"
 import { errorEmitter } from "../error-emitter"
 import { FirestorePermissionError } from "../errors"
@@ -12,11 +12,10 @@ export function useDoc<T>(
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<Error | null>(null)
 
-  const docRef = useRef(ref)
-  docRef.current = ref
+  const path = ref?.path;
 
   useEffect(() => {
-    if (!docRef.current) {
+    if (!ref) {
       setLoading(false)
       setData(null)
       return
@@ -24,7 +23,7 @@ export function useDoc<T>(
 
     setLoading(true)
     const unsubscribe = onSnapshot(
-      docRef.current,
+      ref,
       (doc) => {
         if (doc.exists()) {
           setData({ id: doc.id, ...(doc.data() as T) })
@@ -35,7 +34,7 @@ export function useDoc<T>(
       },
       (err) => {
         const permissionError = new FirestorePermissionError({
-          path: docRef.current.path,
+          path: ref.path,
           operation: "get",
         })
         errorEmitter.emit("permission-error", permissionError)
@@ -45,7 +44,7 @@ export function useDoc<T>(
     )
 
     return () => unsubscribe()
-  }, [docRef.current])
+  }, [path])
 
   return { data, loading, error }
 }
