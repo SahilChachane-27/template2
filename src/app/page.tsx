@@ -1,3 +1,7 @@
+'use client';
+
+import { useFirestore, useDoc } from '@/firebase';
+import { doc } from 'firebase/firestore';
 
 import { Header } from "@/components/layout/header";
 import { Hero } from "@/components/sections/hero";
@@ -11,16 +15,29 @@ import { AboutCollege } from "@/components/sections/about-college";
 import { Organizers } from "@/components/sections/organizers";
 import { RegisterNowCta } from "@/components/sections/register-now-cta";
 import { Card } from "@/components/ui/card";
-import { contactInfo, heroData } from "@/lib/data";
-import { Icon } from "@/components/ui/icon";
+import { heroData, preamble } from "@/lib/data";
 import { Countdown } from "@/components/sections/countdown";
+import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Home() {
+  const firestore = useFirestore();
+  const configRef = firestore ? doc(firestore, 'config', 'main') : null;
+  const { data: config, loading } = useDoc(configRef);
+
+  const introContent = config?.intro || preamble.content;
+  const conferenceDate = config?.conferenceDate || heroData.date;
+  
+  const conferenceDetails = [
+    { title: 'Conference Date', value: config?.conferenceDate },
+    { title: 'Registration Deadline', value: config?.registrationDeadline },
+    { title: 'Registration Fees', value: config?.registrationFees },
+  ];
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
       <main className="flex-grow">
-        <Hero />
+        <Hero date={conferenceDate} location={heroData.location} />
 
         <section className="py-12 bg-muted/30">
           <div className="container mx-auto px-4 md:px-6">
@@ -36,17 +53,37 @@ export default function Home() {
                   <h3 className="font-headline text-xl font-bold text-center">Conference Details</h3>
                 </div>
                 <div className="p-6 space-y-4">
-                  {contactInfo.map((info, index) => (
-                    <div key={index} className="flex gap-4 items-start">
-                      <div className="font-semibold text-foreground min-w-[80px]">{info.title}</div>
-                      <div className="text-muted-foreground text-sm">{info.value}</div>
+                  {loading ? (
+                    <div className="space-y-4">
+                      <Skeleton className="h-5 w-3/4" />
+                      <Skeleton className="h-5 w-full" />
+                      <Skeleton className="h-5 w-2/3" />
                     </div>
-                  ))}
+                  ) : (
+                    conferenceDetails.map((info, index) => (
+                      info.value && (
+                        <div key={index} className="flex gap-4 items-start">
+                          <div className="font-semibold text-foreground min-w-[120px] shrink-0">{info.title}</div>
+                          <div className="text-muted-foreground text-sm">{info.value}</div>
+                        </div>
+                      )
+                    ))
+                  )}
                 </div>
               </Card>
             </div>
             <div className="lg:col-span-8">
-              <Preamble />
+              {loading ? (
+                <div className="space-y-4">
+                  <h2 className="font-headline text-3xl md:text-4xl font-bold">
+                    <Skeleton className="h-10 w-1/2" />
+                  </h2>
+                  <Skeleton className="h-24 w-full" />
+                  <Skeleton className="h-10 w-32" />
+                </div>
+              ) : (
+                <Preamble content={introContent} />
+              )}
             </div>
           </div>
         </section>

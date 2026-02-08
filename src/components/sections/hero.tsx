@@ -3,11 +3,10 @@ import Image from "next/image";
 import Link from "next/link";
 import { CalendarDays, MapPin } from "lucide-react";
 
-import { heroData } from "@/lib/data";
 import { Button } from "../ui/button";
 import { PlaceHolderImages } from "@/lib/placeholder-images";
 
-export function Hero() {
+export function Hero({ date, location }: { date: string, location: string }) {
   const heroImage = PlaceHolderImages.find(img => img.id === 'hero-2');
 
   return (
@@ -21,16 +20,16 @@ export function Hero() {
           {/* Left Content */}
           <div className="lg:col-span-5 space-y-6 text-center lg:text-left">
               <p className="flex items-center justify-center lg:justify-start gap-4 text-sm text-muted-foreground font-medium">
-                <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4" />{heroData.date}</span>
-                <span className="flex items-center gap-2"><MapPin className="h-4 w-4" />{heroData.location}</span>
+                <span className="flex items-center gap-2"><CalendarDays className="h-4 w-4" />{date}</span>
+                <span className="flex items-center gap-2"><MapPin className="h-4 w-4" />{location}</span>
               </p>
 
               <h1 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-foreground">
-                {heroData.title}
+                SustainTechCon 2026
               </h1>
 
               <p className="text-lg text-muted-foreground">
-                {heroData.subtitle}
+                1st International Conference on Sustainable Technologies and Intelligent Systems
               </p>
 
               <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
