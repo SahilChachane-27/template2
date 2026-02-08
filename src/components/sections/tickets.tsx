@@ -2,20 +2,9 @@
 
 "use client";
 
-import { useState } from 'react';
 import Link from 'next/link';
-import {
-    AlertDialog,
-    AlertDialogAction,
-    AlertDialogContent,
-    AlertDialogDescription,
-    AlertDialogFooter,
-    AlertDialogHeader,
-    AlertDialogTitle,
-  } from "@/components/ui/alert-dialog"
 import { tickets } from '@/lib/data';
 import { Card, CardContent } from '../ui/card';
-import { Button } from '../ui/button';
 import {
     Table,
     TableBody,
@@ -26,13 +15,6 @@ import {
 } from "@/components/ui/table";
 
 export function Tickets() {
-    const [dialogOpen, setDialogOpen] = useState(false);
-    const [selectedTicket, setSelectedTicket] = useState('');
-
-    const handleGetTicket = (ticketType: string) => {
-        setSelectedTicket(ticketType);
-        setDialogOpen(true);
-    };
     
     return (
         <section id="tickets" className="py-20 md:py-28 bg-background">
@@ -54,7 +36,6 @@ export function Tickets() {
                           <TableHead className="w-[40%] pl-6 py-4 font-bold text-foreground text-base">Category</TableHead>
                           <TableHead className="text-center font-bold text-foreground text-base">Early Bird</TableHead>
                           <TableHead className="text-center font-bold text-foreground text-base">Late Bird</TableHead>
-                          <TableHead className="text-right pr-6"></TableHead>
                         </TableRow>
                       </TableHeader>
                       <TableBody>
@@ -67,9 +48,6 @@ export function Tickets() {
                             <TableCell className="text-center">
                               <p className="font-bold text-lg">{ticket.lateBird.inr}</p>
                             </TableCell>
-                            <TableCell className="text-right pr-6">
-                              <Button onClick={() => handleGetTicket(ticket.type)} size="sm">Get Ticket</Button>
-                            </TableCell>
                           </TableRow>
                         ))}
                       </TableBody>
@@ -77,20 +55,6 @@ export function Tickets() {
                   </CardContent>
                 </Card>
             </div>
-
-            <AlertDialog open={dialogOpen} onOpenChange={setDialogOpen}>
-                <AlertDialogContent>
-                    <AlertDialogHeader>
-                    <AlertDialogTitle className="text-primary font-headline">Registration Confirmation</AlertDialogTitle>
-                    <AlertDialogDescription>
-                        You have selected the <span className='font-semibold text-foreground'>{selectedTicket}</span> package. This is a demonstration and no actual registration has been made.
-                    </AlertDialogDescription>
-                    </AlertDialogHeader>
-                    <AlertDialogFooter>
-                    <AlertDialogAction onClick={() => setDialogOpen(false)}>OK</AlertDialogAction>
-                    </AlertDialogFooter>
-                </AlertDialogContent>
-            </AlertDialog>
         </section>
     );
 }
