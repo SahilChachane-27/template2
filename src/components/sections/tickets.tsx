@@ -14,10 +14,16 @@ import {
     AlertDialogTitle,
   } from "@/components/ui/alert-dialog"
 import { tickets } from '@/lib/data';
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '../ui/card';
-import { cn } from '@/lib/utils';
+import { Card, CardContent } from '../ui/card';
 import { Button } from '../ui/button';
-import { Check } from 'lucide-react';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from "@/components/ui/table";
 
 export function Tickets() {
     const [dialogOpen, setDialogOpen] = useState(false);
@@ -40,45 +46,38 @@ export function Tickets() {
                     </p>
                 </div>
 
-                <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 items-start max-w-7xl mx-auto">
-                    {tickets.map((ticket) => (
-                        <Card 
-                            key={ticket.type} 
-                            className={cn(
-                                "flex flex-col h-full shadow-md hover:shadow-xl transition-shadow duration-300 border",
-                                ticket.featured && "border-primary border-2 shadow-primary/20"
-                            )}
-                        >
-                            <CardHeader className="text-center">
-                                <CardTitle className="font-headline text-2xl text-primary">{ticket.type}</CardTitle>
-                            </CardHeader>
-                            <CardContent className="flex-grow space-y-6 text-center">
-                                <div className='space-y-2'>
-                                    <p className='font-semibold text-muted-foreground'>Early Bird</p>
-                                    <div className='flex justify-center gap-4'>
-                                        <p className="text-3xl font-bold">{ticket.earlyBird.usd}</p>
-                                        <p className="text-3xl font-bold">{ticket.earlyBird.inr}</p>
-                                    </div>
-                                </div>
-                                <div className='space-y-2'>
-                                    <p className='font-semibold text-muted-foreground'>Late Bird</p>
-                                    <div className='flex justify-center gap-4'>
-                                        <p className="text-3xl font-bold">{ticket.lateBird.usd}</p>
-                                        <p className="text-3xl font-bold">{ticket.lateBird.inr}</p>
-                                    </div>
-                                </div>
-                                <ul className="space-y-3 text-sm text-muted-foreground pt-4 border-t text-left">
-                                    {ticket.features.slice(0, 5).map((feature, i) => (
-                                        <li key={i} className="flex items-start gap-3">
-                                            <Check className="h-5 w-5 text-green-500 mt-0.5 shrink-0" />
-                                            <span>{feature}</span>
-                                        </li>
-                                    ))}
-                                </ul>
-                            </CardContent>
-                        </Card>
-                    ))}
-                </div>
+                <Card className="max-w-5xl mx-auto shadow-lg border-t-4 border-primary overflow-hidden">
+                  <CardContent className="p-0">
+                    <Table>
+                      <TableHeader>
+                        <TableRow className="bg-muted/50">
+                          <TableHead className="w-[40%] pl-6 py-4 font-bold text-foreground text-base">Category</TableHead>
+                          <TableHead className="text-center font-bold text-foreground text-base">Early Bird</TableHead>
+                          <TableHead className="text-center font-bold text-foreground text-base">Late Bird</TableHead>
+                          <TableHead className="text-right pr-6"></TableHead>
+                        </TableRow>
+                      </TableHeader>
+                      <TableBody>
+                        {tickets.map((ticket, index) => (
+                          <TableRow key={ticket.type} className={index === tickets.length - 1 ? "border-b-0" : ""}>
+                            <TableCell className="font-semibold text-foreground pl-6 py-4">{ticket.type}</TableCell>
+                            <TableCell className="text-center">
+                              <p className="font-bold text-lg">{ticket.earlyBird.inr}</p>
+                              <p className="text-sm text-muted-foreground">{ticket.earlyBird.usd}</p>
+                            </TableCell>
+                            <TableCell className="text-center">
+                              <p className="font-bold text-lg">{ticket.lateBird.inr}</p>
+                              <p className="text-sm text-muted-foreground">{ticket.lateBird.usd}</p>
+                            </TableCell>
+                            <TableCell className="text-right pr-6">
+                              <Button onClick={() => handleGetTicket(ticket.type)} size="sm">Get Ticket</Button>
+                            </TableCell>
+                          </TableRow>
+                        ))}
+                      </TableBody>
+                    </Table>
+                  </CardContent>
+                </Card>
             </div>
 
             <AlertDialog open={dialogOpen} onOpenChange={setDialogOpen}>
