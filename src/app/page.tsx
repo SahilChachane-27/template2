@@ -22,17 +22,17 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Home() {
   const firestore = useFirestore();
-  const configRef = useMemo(() => (
-    firestore ? doc(firestore, 'config', 'main') : null
+  const conferenceDocRef = useMemo(() => (
+    firestore ? doc(firestore, 'SustainTechCon', 'main') : null
   ), [firestore]);
-  const { data: config, loading } = useDoc(configRef);
+  const { data: conferenceData, loading } = useDoc(conferenceDocRef);
 
-  const introContent = config?.intro || preamble.content;
-  const conferenceDate = config?.conferenceDate || heroData.date;
+  const introContent = conferenceData?.intro || preamble.content;
+  const conferenceDate = conferenceData?.conferenceDate || heroData.date;
   
   const conferenceDetails = [
-    { title: 'Conference Date', value: config?.conferenceDate },
-    { title: 'Registration Deadline', value: config?.registrationDeadline },
+    { title: 'Conference Date', value: conferenceData?.conferenceDate },
+    { title: 'Registration Deadline', value: conferenceData?.registrationDeadline },
   ];
 
   return (

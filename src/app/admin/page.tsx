@@ -43,7 +43,7 @@ function ConferenceConfigForm({ initialData, loading }: { initialData: Conferenc
 
     const onSubmit = (data: ConferenceConfigFormValues) => {
         if (!firestore) return;
-        const configRef = doc(firestore, 'config', 'main');
+        const configRef = doc(firestore, 'SustainTechCon', 'main');
         
         setDoc(configRef, data, { merge: true })
             .then(() => {
@@ -146,7 +146,7 @@ export default function AdminSettingsPage() {
   const firestore = useFirestore();
   
   const configRef = useMemo(() => (
-    firestore ? doc(firestore, 'config', 'main') : null
+    firestore ? doc(firestore, 'SustainTechCon', 'main') : null
   ), [firestore]);
   const { data: config, loading: configLoading } = useDoc(configRef);
 

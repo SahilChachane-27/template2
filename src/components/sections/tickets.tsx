@@ -2,8 +2,8 @@
 
 import { useMemo } from 'react';
 import Link from 'next/link';
-import { useCollection, useFirestore } from '@/firebase';
-import { collection, query, orderBy } from 'firebase/firestore';
+import { useDoc, useFirestore } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import { Card, CardContent } from '../ui/card';
 import {
     Table,
@@ -17,10 +17,11 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export function Tickets() {
     const firestore = useFirestore();
-    const ticketsQuery = useMemo(() => (
-        firestore ? query(collection(firestore, 'tickets'), orderBy('order')) : null
+    const conferenceDocRef = useMemo(() => (
+        firestore ? doc(firestore, 'SustainTechCon', 'main') : null
     ), [firestore]);
-    const { data: tickets, loading } = useCollection(ticketsQuery);
+    const { data: conferenceData, loading } = useDoc(conferenceDocRef);
+    const tickets = useMemo(() => conferenceData?.tickets?.sort((a: any, b: any) => a.order - b.order), [conferenceData]);
     
     const renderLoading = () => (
       <Card className="max-w-5xl mx-auto shadow-lg border-t-4 border-primary overflow-hidden">
@@ -80,7 +81,7 @@ export function Tickets() {
                                         </TableRow>
                                     </TableHeader>
                                     <TableBody>
-                                        {tickets.map((ticket, index) => (
+                                        {tickets.map((ticket: any, index: number) => (
                                             <TableRow key={ticket.id} className={index === tickets.length - 1 ? "border-b-0" : ""}>
                                                 <TableCell className="font-semibold text-foreground pl-6 py-4">{ticket.type}</TableCell>
                                                 <TableCell className="text-center">

@@ -1,8 +1,8 @@
 'use client';
 
 import { useMemo, useEffect } from 'react';
-import { useFirestore, useCollection } from '@/firebase';
-import { doc, collection, query, orderBy, writeBatch, getDocs } from 'firebase/firestore';
+import { useFirestore, useDoc } from '@/firebase';
+import { doc, getDoc, setDoc, updateDoc } from 'firebase/firestore';
 import { useForm, useFieldArray } from 'react-hook-form';
 import { zodResolver } from '@hookform/resolvers/zod';
 import { z } from 'zod';
@@ -16,7 +16,7 @@ import { useToast } from '@/hooks/use-toast';
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 import { Skeleton } from '@/components/ui/skeleton';
-import { tickets as defaultTickets } from '@/lib/data';
+import { tickets as defaultTickets, preamble, heroData, schedules } from '@/lib/data';
 
 const ticketSchema = z.object({
   id: z.string(),
@@ -36,11 +36,13 @@ export default function TicketManagerPage() {
     const firestore = useFirestore();
     const { toast } = useToast();
     
-    const ticketsQuery = useMemo(() => (
-        firestore ? query(collection(firestore, 'tickets'), orderBy('order')) : null
+    const conferenceDocRef = useMemo(() => (
+        firestore ? doc(firestore, 'SustainTechCon', 'main') : null
     ), [firestore]);
-    const { data: ticketsData, loading: ticketsLoading } = useCollection(ticketsQuery);
+    const { data: conferenceData, loading: conferenceLoading } = useDoc(conferenceDocRef);
     
+    const ticketsData = conferenceData?.tickets;
+
     const form = useForm<TicketsFormValues>({
         resolver: zodResolver(ticketsFormSchema),
         defaultValues: { tickets: [] },
@@ -53,27 +55,19 @@ export default function TicketManagerPage() {
 
     useEffect(() => {
         if (ticketsData) {
-            form.reset({ tickets: ticketsData });
+            form.reset({ tickets: ticketsData.sort((a,b) => a.order - b.order) });
         }
     }, [ticketsData, form]);
 
     const onSubmit = (data: TicketsFormValues) => {
-        if (!firestore) return;
+        if (!firestore || !conferenceDocRef) return;
 
         toast({
             title: "Saving...",
             description: "Your changes are being saved.",
         });
 
-        const batch = writeBatch(firestore);
-        data.tickets.forEach(ticket => {
-            const ticketRef = doc(firestore, 'tickets', ticket.id);
-            // eslint-disable-next-line @typescript-eslint/no-unused-vars
-            const { id, ...ticketData } = ticket;
-            batch.update(ticketRef, ticketData);
-        });
-
-        batch.commit()
+        updateDoc(conferenceDocRef, { tickets: data.tickets })
             .then(() => {
                  toast({
                     title: "Success!",
@@ -82,7 +76,7 @@ export default function TicketManagerPage() {
             })
             .catch((serverError) => {
                 const permissionError = new FirestorePermissionError({
-                    path: 'tickets collection',
+                    path: 'SustainTechCon/main',
                     operation: 'update',
                 });
                 errorEmitter.emit('permission-error', permissionError);
@@ -94,38 +88,45 @@ export default function TicketManagerPage() {
             });
     };
 
-    const handleInitializeTickets = async () => {
+    const handleInitializeData = async () => {
         if (!firestore) return;
 
-        const ticketsCollectionRef = collection(firestore, 'tickets');
-        const ticketsSnapshot = await getDocs(ticketsCollectionRef);
-        if (!ticketsSnapshot.empty) {
-            toast({ title: "Info", description: "Ticket data already initialized." });
+        const conferenceRef = doc(firestore, 'SustainTechCon', 'main');
+        const conferenceSnap = await getDoc(conferenceRef);
+        if (conferenceSnap.exists()) {
+            toast({ title: "Info", description: "Conference data already initialized." });
             return;
         }
 
-        const batch = writeBatch(firestore);
-        defaultTickets.forEach((ticket, index) => {
+        const initialTickets = defaultTickets.map((ticket, index) => {
             const docId = ticket.type.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
-            const ticketRef = doc(firestore, 'tickets', docId);
-            const newTicket = {
+            return {
+                id: docId,
                 type: ticket.type,
                 earlyBirdINR: ticket.earlyBird.inr,
                 lateBirdINR: ticket.lateBird.inr,
                 order: index
             };
-            batch.set(ticketRef, newTicket);
         });
 
+        const registrationDeadline = schedules.find(s => s.topic === 'Registration Deadline')?.date || '20 Feb 2026';
+
+        const initialData = {
+            intro: preamble.content,
+            conferenceDate: heroData.date,
+            registrationDeadline: registrationDeadline,
+            tickets: initialTickets,
+        };
+
         try {
-            await batch.commit();
-            toast({ title: "Success", description: "Ticket data has been initialized." });
+            await setDoc(conferenceRef, initialData);
+            toast({ title: "Success", description: "Conference data has been initialized." });
         } catch (error) {
-            toast({ variant: "destructive", title: "Initialization Failed", description: "Could not create ticket data." });
+            toast({ variant: "destructive", title: "Initialization Failed", description: "Could not create conference data." });
         }
     };
     
-    if (ticketsLoading) {
+    if (conferenceLoading) {
         return (
             <Card className="shadow-lg border">
                 <CardHeader>
@@ -141,17 +142,17 @@ export default function TicketManagerPage() {
         );
     }
     
-    if (!ticketsLoading && (!ticketsData || ticketsData.length === 0)) {
+    if (!conferenceLoading && (!ticketsData || ticketsData.length === 0)) {
         return (
             <Card className="shadow-lg border">
                 <CardHeader>
-                    <CardTitle>Registration Fees Not Found</CardTitle>
+                    <CardTitle>Conference Data Not Found</CardTitle>
                     <CardDescription>
-                        The registration fee data has not been initialized in the database yet.
+                        The conference data has not been initialized in the database yet.
                     </CardDescription>
                 </CardHeader>
                 <CardContent className="pt-6">
-                    <Button onClick={handleInitializeTickets}>Initialize Ticket Data</Button>
+                    <Button onClick={handleInitializeData}>Initialize Conference Data</Button>
                 </CardContent>
             </Card>
         );

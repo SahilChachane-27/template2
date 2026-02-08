@@ -1,8 +1,8 @@
 {
     "entities": {
-        "conferenceConfig": {
-            "title": "Conference Configuration",
-            "description": "Holds dynamic configuration for the conference.",
+        "conference": {
+            "title": "Conference Data",
+            "description": "Holds all dynamic configuration for the conference website in a single document.",
             "type": "object",
             "properties": {
                 "intro": {
@@ -16,50 +16,50 @@
                 "registrationDeadline": {
                     "type": "string",
                     "description": "The registration deadline, e.g., '20 Feb 2026'."
+                },
+                "tickets": {
+                    "type": "array",
+                    "description": "List of registration ticket prices.",
+                    "items": {
+                        "type": "object",
+                        "properties": {
+                             "id": {
+                                "type": "string",
+                                "description": "A unique ID for the ticket category."
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "The category of the ticket (e.g., 'Student UG/PG (India)')."
+                            },
+                            "earlyBirdINR": {
+                                "type": "string",
+                                "description": "The early bird price in INR (e.g., '₹8,000')."
+                            },
+                            "lateBirdINR": {
+                                "type": "string",
+                                "description": "The late bird price in INR (e.g., '₹10,000')."
+                            },
+                            "order": {
+                                "type": "number",
+                                "description": "A number to control the display order of the tickets."
+                            }
+                        },
+                        "required": ["id", "type", "earlyBirdINR", "lateBirdINR", "order"]
+                    }
                 }
             },
             "required": ["intro", "conferenceDate", "registrationDeadline"]
-        },
-        "ticket": {
-            "title": "Registration Ticket",
-            "description": "Defines the pricing for different registration categories.",
-            "type": "object",
-            "properties": {
-                "type": {
-                    "type": "string",
-                    "description": "The category of the ticket (e.g., 'Student UG/PG (India)')."
-                },
-                "earlyBirdINR": {
-                    "type": "string",
-                    "description": "The early bird price in INR (e.g., '₹8,000')."
-                },
-                "lateBirdINR": {
-                    "type": "string",
-                    "description": "The late bird price in INR (e.g., '₹10,000')."
-                },
-                "order": {
-                    "type": "number",
-                    "description": "A number to control the display order of the tickets."
-                }
-            },
-            "required": ["type", "earlyBirdINR", "lateBirdINR", "order"]
         }
     },
     "auth": {
         "providers": ["Email and Password"]
     },
     "firestore": {
-        "/config/{id}": {
+        "/SustainTechCon/{conferenceId}": {
             "schema": {
-                "$ref": "#/backend/entities/conferenceConfig"
+                "$ref": "#/backend/entities/conference"
             },
-            "description": "A singleton collection to hold conference configuration. The only document should have the ID 'main'."
-        },
-        "/tickets/{ticketId}": {
-            "schema": {
-                "$ref": "#/backend/entities/ticket"
-            },
-            "description": "Holds the registration ticket price information for different categories."
+            "description": "A singleton collection to hold all conference data. The only document should have the ID 'main'."
         }
     }
 }

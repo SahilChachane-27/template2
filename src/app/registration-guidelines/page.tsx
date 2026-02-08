@@ -3,17 +3,18 @@
 import { useMemo } from 'react';
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
-import { useCollection, useFirestore } from '@/firebase';
-import { collection, query, orderBy } from 'firebase/firestore';
+import { useDoc, useFirestore } from '@/firebase';
+import { doc } from 'firebase/firestore';
 import { Skeleton } from '@/components/ui/skeleton';
 import { Check } from "lucide-react";
 
 export default function RegistrationGuidelinesPage() {
   const firestore = useFirestore();
-  const ticketsQuery = useMemo(() => (
-    firestore ? query(collection(firestore, 'tickets'), orderBy('order')) : null
+  const conferenceDocRef = useMemo(() => (
+    firestore ? doc(firestore, 'SustainTechCon', 'main') : null
   ), [firestore]);
-  const { data: tickets, loading } = useCollection(ticketsQuery);
+  const { data: conferenceData, loading } = useDoc(conferenceDocRef);
+  const tickets = useMemo(() => conferenceData?.tickets?.sort((a: any, b: any) => a.order - b.order), [conferenceData]);
   
   const entitlements = [
     'Access to all conference sessions',
@@ -46,7 +47,7 @@ export default function RegistrationGuidelinesPage() {
                        </div>
                     ) : (
                         <ul className="list-disc pl-5 space-y-2 mt-4">
-                            {tickets?.map(ticket => (
+                            {tickets?.map((ticket: any) => (
                                 <li key={ticket.id}>
                                     <span className="font-semibold">{ticket.type}:</span> {`${ticket.earlyBirdINR} (Early) / ${ticket.lateBirdINR} (Late)`}
                                 </li>
