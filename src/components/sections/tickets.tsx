@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import Link from 'next/link';
 import { useCollection, useFirestore } from '@/firebase';
 import { collection, query, orderBy } from 'firebase/firestore';
@@ -16,7 +17,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export function Tickets() {
     const firestore = useFirestore();
-    const ticketsQuery = firestore ? query(collection(firestore, 'tickets'), orderBy('order')) : null;
+    const ticketsQuery = useMemo(() => (
+        firestore ? query(collection(firestore, 'tickets'), orderBy('order')) : null
+    ), [firestore]);
     const { data: tickets, loading } = useCollection(ticketsQuery);
     
     const renderLoading = () => (

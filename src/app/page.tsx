@@ -1,5 +1,6 @@
 'use client';
 
+import { useMemo } from 'react';
 import { useFirestore, useDoc } from '@/firebase';
 import { doc } from 'firebase/firestore';
 
@@ -21,7 +22,9 @@ import { Skeleton } from '@/components/ui/skeleton';
 
 export default function Home() {
   const firestore = useFirestore();
-  const configRef = firestore ? doc(firestore, 'config', 'main') : null;
+  const configRef = useMemo(() => (
+    firestore ? doc(firestore, 'config', 'main') : null
+  ), [firestore]);
   const { data: config, loading } = useDoc(configRef);
 
   const introContent = config?.intro || preamble.content;

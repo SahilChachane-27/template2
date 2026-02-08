@@ -352,7 +352,9 @@ export default function AdminPage() {
   const router = useRouter();
   const firestore = useFirestore();
   
-  const configRef = firestore ? doc(firestore, 'config', 'main') : null;
+  const configRef = useMemo(() => (
+    firestore ? doc(firestore, 'config', 'main') : null
+  ), [firestore]);
   const { data: config, loading: configLoading } = useDoc(configRef);
 
   useEffect(() => {
