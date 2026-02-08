@@ -18,6 +18,7 @@ import {
 
 import { navLinks, socialLinks } from "@/lib/data";
 import { cn } from "@/lib/utils";
+import { useUser } from "@/firebase";
 
 /* ================= ICON HELPER ================= */
 const Icon = ({
@@ -49,6 +50,7 @@ export function Header() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isClient, setIsClient] = useState(false)
+  const { user } = useUser();
 
   useEffect(() => {
     setIsClient(true)
@@ -115,6 +117,11 @@ export function Header() {
           <Button asChild>
             <Link href="/registration">Get Ticket</Link>
           </Button>
+          {!user && (
+            <Button asChild variant="outline">
+                <Link href="/login">Admin Login</Link>
+            </Button>
+          )}
         </div>
 
         {/* ================= MOBILE MENU ================= */}
@@ -170,6 +177,12 @@ export function Header() {
                    <Button asChild>
                       <Link href="/registration" onClick={() => setMobileMenuOpen(false)}>Get Ticket</Link>
                    </Button>
+
+                   {!user && (
+                    <Button asChild variant="outline" onClick={() => setMobileMenuOpen(false)}>
+                      <Link href="/login">Admin Login</Link>
+                   </Button>
+                   )}
 
                   {/* Mobile Social Icons */}
                   <div className="flex gap-4 pt-4 border-t border-border">
