@@ -32,11 +32,6 @@ export function Hero({ date, location }: { date: string, location: string }) {
                 1st International Conference on Sustainable Technologies and Intelligent Systems
               </p>
 
-              <div className="flex flex-col sm:flex-row justify-center lg:justify-start gap-4">
-                <Button asChild size="lg">
-                  <Link href="/registration">Get Ticket</Link>
-                </Button>
-              </div>
           </div>
 
           {/* Right Content - Image and Countdown */}

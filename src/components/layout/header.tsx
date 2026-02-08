@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useEffect } from "react";
@@ -113,13 +112,6 @@ export function Header() {
           )}
         </nav>
 
-        {/* ================= RIGHT SIDE ================= */}
-        <div className="hidden md:flex items-center gap-4">
-          <Button asChild>
-            <Link href="/registration">Get Ticket</Link>
-          </Button>
-        </div>
-
         {/* ================= MOBILE MENU ================= */}
         <div className="md:hidden">
             {isClient && <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
@@ -170,9 +162,6 @@ export function Header() {
                       )
                     )}
                   </nav>
-                   <Button asChild>
-                      <Link href="/registration" onClick={() => setMobileMenuOpen(false)}>Get Ticket</Link>
-                   </Button>
 
                   {/* Mobile Social Icons */}
                   <div className="flex gap-4 pt-4 border-t border-border">
