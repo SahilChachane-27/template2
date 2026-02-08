@@ -63,11 +63,9 @@ export function Tickets() {
                             <TableCell className="font-semibold text-foreground pl-6 py-4">{ticket.type}</TableCell>
                             <TableCell className="text-center">
                               <p className="font-bold text-lg">{ticket.earlyBird.inr}</p>
-                              <p className="text-sm text-muted-foreground">{ticket.earlyBird.usd}</p>
                             </TableCell>
                             <TableCell className="text-center">
                               <p className="font-bold text-lg">{ticket.lateBird.inr}</p>
-                              <p className="text-sm text-muted-foreground">{ticket.lateBird.usd}</p>
                             </TableCell>
                             <TableCell className="text-right pr-6">
                               <Button onClick={() => handleGetTicket(ticket.type)} size="sm">Get Ticket</Button>

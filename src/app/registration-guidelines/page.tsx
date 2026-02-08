@@ -23,7 +23,7 @@ export default function RegistrationGuidelinesPage() {
                     <ul className="list-disc pl-5 space-y-2 mt-4">
                         {tickets.map(ticket => (
                             <li key={ticket.type}>
-                                <span className="font-semibold">{ticket.type}:</span> {ticket.cost}
+                                <span className="font-semibold">{ticket.type}:</span> {`${ticket.earlyBird.inr} (Early) / ${ticket.lateBird.inr} (Late)`}
                             </li>
                         ))}
                     </ul>
@@ -49,7 +49,6 @@ export default function RegistrationGuidelinesPage() {
                      <ul className="list-disc pl-5 space-y-2">
                         <li>The registration fee is non-refundable under any circumstances.</li>
                         <li>The fee covers one paper presentation. Additional papers by the same author may require a separate registration.</li>
-                        <li>All payments must be made in USD.</li>
                         <li>Please ensure you complete your registration and payment before the final camera-ready submission deadline to avoid any issues.</li>
                     </ul>
                 </div>
