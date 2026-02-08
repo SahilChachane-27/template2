@@ -33,7 +33,6 @@ export default function Home() {
   const conferenceDetails = [
     { title: 'Conference Date', value: config?.conferenceDate },
     { title: 'Registration Deadline', value: config?.registrationDeadline },
-    { title: 'Registration Fees', value: config?.registrationFees },
   ];
 
   return (

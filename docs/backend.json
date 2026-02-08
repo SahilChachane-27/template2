@@ -16,13 +16,9 @@
                 "registrationDeadline": {
                     "type": "string",
                     "description": "The registration deadline, e.g., '20 Feb 2026'."
-                },
-                "registrationFees": {
-                    "type": "string",
-                    "description": "Information about registration fees."
                 }
             },
-            "required": ["intro", "conferenceDate", "registrationDeadline", "registrationFees"]
+            "required": ["intro", "conferenceDate", "registrationDeadline"]
         },
         "ticket": {
             "title": "Registration Ticket",

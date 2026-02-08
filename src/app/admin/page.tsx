@@ -28,7 +28,6 @@ const conferenceConfigSchema = z.object({
     intro: z.string().min(1, "Introduction is required."),
     conferenceDate: z.string().min(1, "Conference date is required."),
     registrationDeadline: z.string().min(1, "Registration deadline is required."),
-    registrationFees: z.string().min(1, "Registration fees information is required."),
 });
 
 type ConferenceConfigFormValues = z.infer<typeof conferenceConfigSchema>;
@@ -38,7 +37,6 @@ const defaultConfig = {
     intro: 'Please update the conference introduction here.',
     conferenceDate: 'e.g., 6–7 March 2026',
     registrationDeadline: 'e.g., 20 Feb 2026',
-    registrationFees: 'e.g., $100 for students',
 };
 
 const ticketSchema = z.object({
@@ -137,19 +135,6 @@ function ConferenceConfigForm({ initialData }: { initialData: ConferenceConfigFo
                                     <FormLabel>Registration Deadline</FormLabel>
                                     <FormControl>
                                         <Input placeholder="e.g., '20 Feb 2026'" {...field} />
-                                    </FormControl>
-                                    <FormMessage />
-                                </FormItem>
-                            )}
-                        />
-                        <FormField
-                            control={form.control}
-                            name="registrationFees"
-                            render={({ field }) => (
-                                <FormItem>
-                                    <FormLabel>Registration Fees</FormLabel>
-                                    <FormControl>
-                                        <Input placeholder="Information about fees" {...field} />
                                     </FormControl>
                                     <FormMessage />
                                 </FormItem>
