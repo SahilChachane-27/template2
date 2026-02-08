@@ -31,6 +31,15 @@ const conferenceConfigSchema = z.object({
 
 type ConferenceConfigFormValues = z.infer<typeof conferenceConfigSchema>;
 
+const defaultConfig = {
+    id: 'main',
+    intro: 'Please update the conference introduction here.',
+    conferenceDate: 'e.g., 6–7 March 2026',
+    registrationDeadline: 'e.g., 20 Feb 2026',
+    registrationFees: 'e.g., $100 for students',
+};
+
+
 function ConferenceConfigForm({ initialData }: { initialData: ConferenceConfigFormValues & { id: string } }) {
     const firestore = useFirestore();
     const { toast } = useToast();
@@ -38,6 +47,10 @@ function ConferenceConfigForm({ initialData }: { initialData: ConferenceConfigFo
         resolver: zodResolver(conferenceConfigSchema),
         defaultValues: initialData,
     });
+
+    useEffect(() => {
+        form.reset(initialData);
+    }, [initialData, form]);
 
     const onSubmit = (data: ConferenceConfigFormValues) => {
         if (!firestore) return;
@@ -190,6 +203,8 @@ export default function AdminPage() {
     );
   }
 
+  const dataForForm = config || defaultConfig;
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <Header />
@@ -203,9 +218,7 @@ export default function AdminPage() {
                 <Button onClick={handleLogout} variant="outline">Logout</Button>
             </div>
             
-            {config && (
-                <ConferenceConfigForm initialData={config} />
-            )}
+            <ConferenceConfigForm initialData={dataForForm} />
         </div>
       </main>
       <Footer />
