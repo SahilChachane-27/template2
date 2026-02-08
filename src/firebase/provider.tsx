@@ -1,6 +1,6 @@
 "use client"
 
-import { createContext, useContext } from "react"
+import { createContext, useContext, useMemo } from "react"
 import { type FirebaseApp } from "firebase/app"
 import { type Auth } from "firebase/auth"
 import { type Firestore } from "firebase/firestore"
@@ -28,8 +28,10 @@ export function FirebaseProvider({
   auth,
   firestore,
 }: FirebaseProviderProps) {
+  const value = useMemo(() => ({ app, auth, firestore }), [app, auth, firestore]);
+
   return (
-    <FirebaseContext.Provider value={{ app, auth, firestore }}>
+    <FirebaseContext.Provider value={value}>
       {children}
       <FirebaseErrorListener />
     </FirebaseContext.Provider>
