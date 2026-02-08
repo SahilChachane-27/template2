@@ -43,7 +43,6 @@ export default function LoginPage() {
             });
             router.push('/admin');
         } catch (error: any) {
-            console.error(error);
             toast({
                 variant: 'destructive',
                 title: 'Login Failed',

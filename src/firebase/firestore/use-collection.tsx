@@ -63,7 +63,6 @@ export function useCollection<T>(
         setLoading(false)
       },
       (err) => {
-        console.error(err)
         const permissionError = new FirestorePermissionError({
           path: q.path,
           operation: "list",

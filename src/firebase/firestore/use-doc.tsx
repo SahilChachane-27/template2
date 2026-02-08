@@ -34,7 +34,6 @@ export function useDoc<T>(
         setLoading(false)
       },
       (err) => {
-        console.error(err)
         const permissionError = new FirestorePermissionError({
           path: docRef.current.path,
           operation: "get",
